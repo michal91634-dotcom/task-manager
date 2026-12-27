@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>לוח המשימות</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- מסך התחברות -->
+    <main id="login-page" class="login" hidden>
+        <form id="login-form" class="login-box">
+            <h1>לוח המשימות</h1>
+            <label>
+                שם משתמש
+                <input name="username" autocomplete="username" dir="ltr" required>
+            </label>
+            <label>
+                סיסמה
+                <input name="password" type="password" autocomplete="current-password" dir="ltr" required>
+            </label>
+            <p id="login-error" class="error" role="alert"></p>
+            <button class="primary">כניסה</button>
+        </form>
+    </main>
+
+    <!-- המסך הראשי -->
+    <div id="main-page" hidden>
+        <header class="top">
+            <h1>לוח המשימות</h1>
+            <div class="user">
+                <span id="user-name"></span>
+                <button id="logout">יציאה</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <section id="report" class="report" aria-label="דוח"></section>
+
+            <section class="toolbar">
+                <form id="filters" class="filters">
+                    <label>
+                        חיפוש
+                        <input name="title" type="search" placeholder="מילה מהכותרת">
+                    </label>
+                    <label>פרויקט <select name="project"></select></label>
+                    <label>מצב <select name="status"></select></label>
+                    <label>עדיפות <select name="priority"></select></label>
+                    <label>אחראית <select name="assignee_id"></select></label>
+                </form>
+                <div id="actions" class="actions"></div>
+            </section>
+
+            <section id="board" class="board" aria-label="משימות"></section>
+        </main>
+    </div>
+
+    <!-- חלון קופץ, משמש לכל הטפסים -->
+    <dialog id="dialog"></dialog>
+    <div id="message" class="message" role="status"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

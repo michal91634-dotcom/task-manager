@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sqlalchemy
+greenlet
+aioodbc
+aiosqlite
+bcrypt
+pyjwt
+python-multipart
+python-dotenv
+pytest
+httpx
+jupyter
+pandas
+numpy
+matplotlib

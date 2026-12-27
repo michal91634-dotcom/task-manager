@@ -1,0 +1,363 @@
+:root {
+    --ink: #1d2b36;
+    --muted: #5b6b77;
+    --page: #eef2f3;
+    --surface: #ffffff;
+    --line: #d3dcdf;
+    --brand: #17616b;
+    --brand-dark: #0f4850;
+    --open: #6b7a86;
+    --in-progress: #b86e00;
+    --done: #7a4aa8;
+    --closed: #2b7a4b;
+    --danger: #b3261e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+/* ===== כפתורים ושדות ===== */
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 8px 12px;
+}
+
+button {
+    cursor: pointer;
+}
+
+    button:hover {
+        border-color: var(--brand);
+    }
+
+    button.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+    }
+
+        button.primary:hover {
+            background: var(--brand-dark);
+        }
+
+    button.danger {
+        color: var(--danger);
+    }
+
+:focus-visible {
+    outline: 3px solid #7fc3cc;
+    outline-offset: 1px;
+}
+
+label {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+    label input, label select, label textarea {
+        width: 100%;
+        font-size: 16px;
+        color: var(--ink);
+    }
+
+textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+.error {
+    color: var(--danger);
+    min-height: 1.5em;
+}
+
+/* ===== התחברות ===== */
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.login-box {
+    width: min(360px, 100%);
+    display: grid;
+    gap: 16px;
+    padding: 32px;
+    background: var(--surface);
+    border-top: 6px solid var(--brand);
+    border-radius: 12px;
+}
+
+    .login-box h1 {
+        font-size: 26px;
+    }
+
+/* ===== כותרת עליונה ===== */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--brand);
+    color: #fff;
+}
+
+    .top h1 {
+        font-size: 22px;
+    }
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .user button {
+        background: transparent;
+        color: #fff;
+        border-color: #ffffff80;
+    }
+
+.content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 24px;
+    display: grid;
+    gap: 20px;
+}
+
+/* ===== דוח ===== */
+.report {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+}
+
+    .report div {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    .report strong {
+        font-size: 28px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .report span {
+        color: var(--muted);
+    }
+
+/* ===== סינון ===== */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .filters label {
+        width: 160px;
+    }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ===== הלוח ===== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.column {
+    display: grid;
+    gap: 12px;
+}
+
+    .column h2 {
+        display: flex;
+        justify-content: space-between;
+        font-size: 17px;
+        padding-bottom: 6px;
+        border-bottom: 4px solid var(--color);
+    }
+
+    .column .empty {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+.task {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+    .task h3 {
+        font-size: 17px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .task p {
+        font-size: 15px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+    }
+
+    .task dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 10px;
+        font-size: 14px;
+    }
+
+    .task dt {
+        color: var(--muted);
+    }
+
+    .task dd {
+        margin: 0;
+    }
+
+    .task .high {
+        color: var(--danger);
+        font-weight: 600;
+    }
+
+    .task .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+        .task .buttons button {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+
+/* ===== חלון קופץ ===== */
+dialog {
+    width: min(480px, calc(100vw - 32px));
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--ink);
+}
+
+    dialog::backdrop {
+        background: #10202acc;
+    }
+
+    dialog form, dialog .panel {
+        display: grid;
+        gap: 14px;
+    }
+
+    dialog .buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    max-height: 45vh;
+    overflow: auto;
+}
+
+    .list li {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+    }
+
+    .list small {
+        color: var(--muted);
+    }
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .row > span {
+        flex: 1;
+    }
+
+.message {
+    position: fixed;
+    bottom: 24px;
+    inset-inline-start: 24px;
+    max-width: calc(100vw - 48px);
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+}
+
+    .message:empty {
+        display: none;
+    }
+
+@media (max-width: 1000px) {
+    .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .content, .top {
+        padding-inline: 16px;
+    }
+
+    .filters label {
+        width: calc(50% - 6px);
+    }
+}
